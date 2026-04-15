@@ -1,0 +1,91 @@
+@Metadata.layer: #CORE
+@UI: {
+  headerInfo: { 
+    typeName: 'Attendance Record', 
+    typeNamePlural: 'Attendance Records', 
+    title: { type: #STANDARD, value: 'StudentName' },
+    description: { value: 'StudentID' } 
+  }
+}
+annotate view ZCIT_C_ATTEND with
+{
+  /* --- HEADER FACETS (The Dashboard Bar) --- */
+  @UI.facet: [
+    { id:              'HeaderStatus',
+      purpose:         #HEADER,
+      type:            #DATAPOINT_REFERENCE,
+      targetQualifier: 'StatusData',
+      position:        10 },
+
+    { id:              'HeaderDate',
+      purpose:         #HEADER,
+      type:            #DATAPOINT_REFERENCE,
+      targetQualifier: 'DateData',
+      position:        20 },
+
+    /* --- BODY FACETS --- */
+    { id:              'GeneralInfo',
+      purpose:         #STANDARD,
+      type:            #IDENTIFICATION_REFERENCE,
+      label:           'Primary Attendance Details',
+      position:        10 },
+
+    { id:              'AuditInfo',
+      purpose:         #STANDARD,
+      type:            #FIELDGROUP_REFERENCE,
+      label:           'System & Audit Metadata',
+      position:        20,
+      targetQualifier: 'AdminFields' }
+  ]
+
+  /* --- FIELD LEVEL CONFIGURATION --- */
+
+  @UI.hidden: true
+  AttendanceUUID;
+
+  @UI: { lineItem:       [ { position: 10, label: 'Student Name', criticality: 'CriticalityValue' } ],
+         identification: [ { position: 10, label: 'Student Name' } ],
+         selectionField: [ { position: 10 } ] }
+  StudentName;
+
+  @UI: { lineItem:       [ { position: 20, label: 'Student ID' } ],
+         identification: [ { position: 20, label: 'Student ID' } ],
+         selectionField: [ { position: 20 } ] }
+  StudentID;
+
+  @UI: { lineItem:       [ { position: 30, label: 'Course ID' } ],
+         identification: [ { position: 30, label: 'Course ID' } ] }
+  CourseID;
+
+  @UI: { lineItem:       [ { position: 40, label: 'Date' } ],
+         identification: [ { position: 40, label: 'Date' } ],
+         dataPoint:      { qualifier: 'DateData', title: 'Session Date' },
+         selectionField: [ { position: 30 } ] }
+  AttendanceDate;
+
+  @UI: { 
+    lineItem:       [ { position: 50, label: 'Status', 
+                        criticality: 'CriticalityValue', 
+                        criticalityRepresentation: #WITH_ICON } ],
+    identification: [ { position: 50, label: 'Status' } ],
+    dataPoint:      { qualifier: 'StatusData', 
+                      title: 'Live Status', 
+                      criticality: 'CriticalityValue' },
+    selectionField: [ { position: 40 } ] 
+  }
+  Status;
+
+  @UI: { lineItem:       [ { position: 60, label: 'Start Time' } ],
+         identification: [ { position: 60, label: 'Start Time' } ] }
+  StartTime;
+
+  @UI: { lineItem:       [ { position: 70, label: 'End Time' } ],
+         identification: [ { position: 70, label: 'End Time' } ] }
+  EndTime;
+
+  @UI.fieldGroup: [{ qualifier: 'AdminFields', position: 10, label: 'Last Modified By' }]
+  LocalLastChangedBy;
+
+  @UI.fieldGroup: [{ qualifier: 'AdminFields', position: 20, label: 'Last Modified At' }]
+  LocalLastChangedAt;
+}

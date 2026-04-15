@@ -1,0 +1,31 @@
+unmanaged implementation in class zcit_bp_i_attend unique;
+strict ( 2 );
+
+define behavior for ZCIT_I_ATTEND
+lock master
+authorization master ( global )
+{
+  field ( readonly ) AttendanceUUID;
+  field ( readonly ) LocalCreatedBy, LocalCreatedAt, LocalLastChangedBy, LocalLastChangedAt, LastChangedAt;
+
+  create;
+  update;
+  delete;
+
+  mapping for zcit_attend
+  {
+    AttendanceUUID = attend_uuid;
+    StudentID = student_id;
+    StudentName = student_name;
+    CourseID = course_id;
+    AttendanceDate = attend_date;
+    Status = status;
+    StartTime = start_time;
+    EndTime = end_time;
+    LocalCreatedBy = local_created_by;
+    LocalCreatedAt = local_created_at;
+    LocalLastChangedBy = local_last_changed_by;
+    LocalLastChangedAt = local_last_changed_at;
+    LastChangedAt = last_changed_at;
+  }
+}

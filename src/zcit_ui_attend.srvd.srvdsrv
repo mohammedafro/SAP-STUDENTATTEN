@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service Definition for Student Attendance'
+define service ZCIT_UI_ATTEND {
+  expose ZCIT_C_ATTEND as Attendance;
+}
